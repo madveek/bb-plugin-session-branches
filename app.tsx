@@ -135,15 +135,15 @@ function GitItem({ thread, data }: ItemProps<GitData>) {
   const marker = !data.settings.showPullRequest ? {} : { [PR_ITEM_ATTRIBUTE]: "" };
 
   return (
-    <span className="inline-flex min-w-0 max-w-[18rem] items-center gap-1" title={tooltip} {...marker}>
+    <span className="flex min-w-0 items-center gap-1" style={pr ? { flex: "1 1 0%", width: "100%" } : { maxWidth: "18rem" }} title={tooltip} {...marker}>
       <Icon name={style.icon} fallback="GitBranch" className={`size-3 shrink-0 ${style.className}`} aria-hidden />
       {branch ? <span className={`min-w-0 truncate ${MUTED}`}>{branch}</span> : null}
       {pr ? (
-        <span className="inline-flex shrink-0 items-center gap-0.5">
-          <span className={style.className}>#{pr.number}</span>
+        <span data-session-branches-number="" className="ml-auto inline-flex shrink-0 items-center gap-0.5 tabular-nums">
           {glyph ? (
             <Icon name={glyph.icon} fallback="Dot" className={`size-3 shrink-0 ${glyph.className}`} aria-label={glyph.label} />
           ) : null}
+          <span className={style.className}>#{pr.number}</span>
         </span>
       ) : null}
     </span>
@@ -171,6 +171,10 @@ const PR_ITEM_ATTRIBUTE = "data-session-branches-pull-request";
 const STALE_ONLY_ATTRIBUTE = "data-session-branches-stale-only";
 const EMPTY_LINE = `[data-thread-row-metadata]:has([${STALE_ONLY_ATTRIBUTE}]):not(:has(> [data-bb-plugin-root]:not([data-bb-plugin="bb--github-pr-status"]):not(:has([${STALE_ONLY_ATTRIBUTE}])):not(:empty)))`;
 const HIDE_BUILT_IN_BADGE_CSS = `
+[data-thread-row-metadata] > [data-bb-plugin="session-branches"]:has([data-session-branches-number]) {
+  flex: 1 1 0%;
+  min-width: 0;
+}
 [data-thread-row-metadata]:has([${PR_ITEM_ATTRIBUTE}]) > [data-bb-plugin="bb--github-pr-status"] {
   display: none !important;
 }

@@ -1,6 +1,6 @@
 {
   "name": "bb-plugin-session-branches",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Keep the Git branch and GitHub pull request on each thread, even after switching branches or merging in a shared checkout.",
   "keywords": [
     "bb-plugin",
