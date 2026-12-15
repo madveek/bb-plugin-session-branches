@@ -7,11 +7,11 @@ Keep a Git branch and GitHub pull request under each BB thread, even when severa
 Requires BB 0.52.0 or later with Plugin SDK 0.6.255 or later and Git on the BB server machine. For historical pull requests, install [GitHub CLI](https://cli.github.com/) and sign in to github.com with access to the repository.
 
 ```sh
-bb plugin install "git:https://github.com/madveek/bb-plugin-session-branches.git@^1.0.0"
+bb plugin install "git:https://github.com/madveek/bb-plugin-session-branches.git@~1.0.0"
 bb thread-list prefs set showRowMetadata true
 ```
 
-If you use Branch Badges, disable it to avoid duplicate rows. Run `bb plugin update session-branches` to pick up compatible releases.
+If you use Branch Badges, disable it to avoid duplicate rows. Run `bb plugin update session-branches` to pick up compatible 1.0.x releases.
 
 ## Use
 
